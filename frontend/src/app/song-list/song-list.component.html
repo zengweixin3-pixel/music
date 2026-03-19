@@ -1,0 +1,48 @@
+<div class="song-list-container">
+  <table class="song-table">
+    <thead>
+      <tr>
+        <th class="col-index">#</th>
+        <th class="col-title">歌曲</th>
+        <th class="col-artist">歌手</th>
+        <th class="col-stats">热度</th>
+        <th class="col-duration">时长</th>
+        <th class="col-action">操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let song of songs; let i = index" class="song-row" (click)="goToDetail(song)">
+        <td class="col-index">{{ i + 1 }}</td>
+        <td class="col-title">
+          <div class="song-title-cell">
+            <div class="song-cover-small">
+              <img *ngIf="song.cover && !song.cover.includes('music.126.net')" [src]="song.cover" alt="封面" (error)="onImageError($event)">
+              <div *ngIf="!song.cover || song.cover.includes('music.126.net')" class="default-cover-small">🎵</div>
+            </div>
+            <span class="song-name">{{ song.title }}</span>
+          </div>
+        </td>
+        <td class="col-artist">{{ song.artist?.name || '-' }}</td>
+        <td class="col-stats">
+          <div class="stats-container">
+            <span class="stat-item">
+              <span class="stat-icon">❤️</span>
+              <span class="stat-text">收藏: {{ song.likeCount || 0 }}人</span>
+            </span>
+            <span class="stat-item">
+              <span class="stat-icon">💬</span>
+              <span class="stat-text">评论: {{ song.commentCount || 0 }}条</span>
+            </span>
+          </div>
+        </td>
+        <td class="col-duration">{{ song.duration || '-' }}</td>
+        <td class="col-action">
+          <button class="btn-play" (click)="playSong(song); $event.stopPropagation()">▶ 播放</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div *ngIf="songs.length === 0" class="empty-state">
+    暂无歌曲
+  </div>
+</div>

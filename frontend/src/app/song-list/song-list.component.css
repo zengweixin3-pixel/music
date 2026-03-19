@@ -1,0 +1,129 @@
+.song-list-container {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.song-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.song-table thead {
+  background: #f8f8f8;
+}
+.song-table th {
+  padding: 15px;
+  text-align: left;
+  font-weight: 500;
+  color: #666;
+  font-size: 14px;
+  border-bottom: 1px solid #e0e0e0;
+}
+.col-index {
+  width: 60px;
+  text-align: center;
+}
+.col-title {
+  width: 28%;
+}
+.song-title-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.song-cover-small {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f0f0f0;
+  flex-shrink: 0;
+}
+.song-cover-small img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.default-cover-small {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: #999;
+}
+.song-name {
+  font-weight: 500;
+}
+.col-artist {
+  width: 22%;
+}
+.col-stats {
+  width: 22%;
+}
+.stats-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #666;
+}
+.stat-icon {
+  font-size: 14px;
+}
+.stat-text {
+  font-weight: 500;
+}
+.col-duration {
+  width: 90px;
+  text-align: center;
+}
+.col-action {
+  width: 110px;
+  text-align: center;
+}
+.song-row {
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.3s;
+}
+.song-row:hover {
+  background: #f9f9f9;
+}
+.song-row td {
+  padding: 15px;
+  font-size: 14px;
+  color: #333;
+}
+.col-index {
+  text-align: center;
+  color: #999;
+}
+.col-duration {
+  text-align: center;
+  color: #999;
+}
+.btn-play {
+  padding: 6px 15px;
+  background: #C20C0C;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.3s;
+}
+.btn-play:hover {
+  background: #A40808;
+}
+.empty-state {
+  padding: 50px;
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+}

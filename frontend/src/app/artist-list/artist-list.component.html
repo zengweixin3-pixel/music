@@ -1,0 +1,15 @@
+<div class="artist-list-container">
+  <div class="artist-grid">
+    <div *ngFor="let artist of artists" class="artist-card" (click)="goToArtistDetail(artist)">
+      <div class="artist-avatar">
+        <img *ngIf="artist.avatar && !artist.avatar.includes('music.126.net')" [src]="artist.avatar" [alt]="artist.name" (error)="onImageError($event)">
+        <div *ngIf="!artist.avatar || artist.avatar.includes('music.126.net')" class="default-avatar">{{ artist.name.charAt(0) || '?' }}</div>
+      </div>
+      <div class="artist-name">{{ artist.name }}</div>
+      <div *ngIf="artist.description" class="artist-description">{{ artist.description }}</div>
+    </div>
+  </div>
+  <div *ngIf="artists.length === 0" class="empty-state">
+    暂无歌手
+  </div>
+</div>
