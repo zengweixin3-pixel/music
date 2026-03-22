@@ -20,4 +20,6 @@ public interface FollowRepository extends JpaRepository<Follow, Long> {
     @Query("SELECT COUNT(f) FROM Follow f WHERE f.follower.id = :userId")
     Long countFollowing(@Param("userId") Long userId);
     boolean existsByFollowerIdAndFollowingId(Long followerId, Long followingId);
+    @Query(value = "SELECT f1.following_id FROM follows f1 INNER JOIN follows f2 ON f1.following_id = f2.follower_id WHERE f1.follower_id = :userId", nativeQuery = true)
+    List<Long> findMutualFollowIds(@Param("userId") Long userId);
 }

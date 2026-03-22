@@ -21,6 +21,21 @@ public class Message {
   @Column(nullable = false, columnDefinition = "TEXT")
   private String content;
 
+  @Column(name = "message_type")
+  private String messageType = "text";
+
+  @Column(name = "song_id")
+  private Long songId;
+
+  @Column(name = "song_name")
+  private String songName;
+
+  @Column(name = "song_artist")
+  private String songArtist;
+
+  @Column(name = "song_cover")
+  private String songCover;
+
   @Column(name = "is_read", nullable = false)
   private Boolean isRead = false;
 
@@ -62,6 +77,46 @@ public class Message {
 
   public void setContent(String content) {
     this.content = content;
+  }
+
+  public String getMessageType() {
+    return messageType;
+  }
+
+  public void setMessageType(String messageType) {
+    this.messageType = messageType;
+  }
+
+  public Long getSongId() {
+    return songId;
+  }
+
+  public void setSongId(Long songId) {
+    this.songId = songId;
+  }
+
+  public String getSongName() {
+    return songName;
+  }
+
+  public void setSongName(String songName) {
+    this.songName = songName;
+  }
+
+  public String getSongArtist() {
+    return songArtist;
+  }
+
+  public void setSongArtist(String songArtist) {
+    this.songArtist = songArtist;
+  }
+
+  public String getSongCover() {
+    return songCover;
+  }
+
+  public void setSongCover(String songCover) {
+    this.songCover = songCover;
   }
 
   public Boolean getIsRead() {

@@ -101,6 +101,28 @@ public class MessageService {
   }
 
   @Transactional
+  public Message sendSongShareMessage(Long senderId, Long receiverId, Long songId, String songTitle, String songArtist, String songCover) {
+    Message message = new Message();
+    message.setSender(new User());
+    message.getSender().setId(senderId);
+    message.setReceiver(new User());
+    message.getReceiver().setId(receiverId);
+    message.setContent("分享了一首歌曲：" + songTitle);
+    message.setMessageType("music");
+    message.setSongId(songId);
+    message.setSongName(songTitle);
+    message.setSongArtist(songArtist);
+    message.setSongCover(songCover);
+    message.setIsRead(false);
+    return messageRepository.save(message);
+  }
+
+  public List<User> getMutualFollowFriends(Long userId) {
+    List<Long> mutualFollowIds = followRepository.findMutualFollowIds(userId);
+    return userRepository.findAllById(mutualFollowIds);
+  }
+
+  @Transactional
   public void markAsRead(Long messageId) {
     Message message = messageRepository.findById(messageId).orElse(null);
     if (message != null) {

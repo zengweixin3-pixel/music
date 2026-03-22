@@ -147,4 +147,30 @@ public class MessageController {
       return ResponseEntity.status(500).body(Map.of("error", e.getMessage()));
     }
   }
+
+  @GetMapping("/mutual-friends")
+  public ResponseEntity<?> getMutualFollowFriends(@RequestParam Long userId) {
+    try {
+      List<User> friends = messageService.getMutualFollowFriends(userId);
+      return ResponseEntity.ok(friends);
+    } catch (Exception e) {
+      return ResponseEntity.status(500).body(Map.of("error", e.getMessage()));
+    }
+  }
+
+  @PostMapping("/share-song")
+  public ResponseEntity<?> shareSong(@RequestBody Map<String, Object> request) {
+    try {
+      Long senderId = Long.valueOf(request.get("senderId").toString());
+      Long receiverId = Long.valueOf(request.get("receiverId").toString());
+      Long songId = Long.valueOf(request.get("songId").toString());
+      String songTitle = request.get("songTitle").toString();
+      String songArtist = request.get("songArtist") != null ? request.get("songArtist").toString() : "未知歌手";
+      String songCover = request.get("songCover") != null ? request.get("songCover").toString() : "";
+      Message message = messageService.sendSongShareMessage(senderId, receiverId, songId, songTitle, songArtist, songCover);
+      return ResponseEntity.ok(message);
+    } catch (Exception e) {
+      return ResponseEntity.status(500).body(Map.of("error", e.getMessage()));
+    }
+  }
 }
