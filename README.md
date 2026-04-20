@@ -1,4 +1,4 @@
-C:\Users\29621\Desktop\音乐云\LYRICS_FEATURE.md# 风吟乐馆 - 网易云风格音乐播放平台
+# 风吟乐馆 - 网易云风格音乐播放平台
 
 ## 项目简介
 这是一个模仿网易云音乐风格的音乐播放网站，采用前后端分离架构：
@@ -33,10 +33,14 @@ C:\Users\29621\Desktop\音乐云\LYRICS_FEATURE.md# 风吟乐馆 - 网易云风�
 │   │       └── ...
 │   ├── package.json
 │   └── angular.json
+├── database/        # 数据库脚本
+│   └── init.sql     # 完整初始化脚本
 ├── musicDatasoure/  # 音乐资源文件
 │   ├── qu/          # 音频文件
 │   └── ci/          # 歌词文件
-└── image/           # 图片资源
+├── image/           # 图片资源
+├── start-backend.bat # 后端启动脚本
+└── start-frontend.bat # 前端启动脚本
 ```
 
 ## 功能特性
@@ -50,11 +54,13 @@ C:\Users\29621\Desktop\音乐云\LYRICS_FEATURE.md# 风吟乐馆 - 网易云风�
 - 实时歌词同步显示
 - 音乐详情页
 - 歌曲搜索（按歌名、歌手名）
+- 歌曲下载
 
 ### 社交功能
 - 用户个人主页
 - 粉丝/关注系统
 - 私信功能（互关用户可无限发消息，非互关各只能发一条）
+- 音乐分享功能（分享给互关好友，聊天界面展示音乐卡片）
 - 未读消息提醒（红点+数量）
 - 歌曲评论功能
 - 歌曲收藏功能
@@ -69,7 +75,6 @@ C:\Users\29621\Desktop\音乐云\LYRICS_FEATURE.md# 风吟乐馆 - 网易云风�
 - 自然语言播放控制
 
 ### 其他功能
-- 歌曲下载
 - 累计听歌时长统计
 - 用户管理（管理员）
 - 编辑个人资料
@@ -83,10 +88,12 @@ C:\Users\29621\Desktop\音乐云\LYRICS_FEATURE.md# 风吟乐馆 - 网易云风�
 ## 快速开始
 
 ### 1. 数据库配置
-创建MySQL数据库：
+在MySQL中执行数据库初始化脚本：
 ```sql
-CREATE DATABASE music_cloud CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+source database/init.sql
 ```
+
+或直接在MySQL客户端中运行 `database/init.sql` 文件，将自动创建数据库、表结构和初始数据。
 
 修改 `backend/src/main/resources/application.properties` 中的数据库配置：
 ```properties
@@ -104,6 +111,12 @@ bailian.model=qwen-turbo
 ```
 
 ### 3. 启动后端
+方式一：使用启动脚本
+```bash
+start-backend.bat
+```
+
+方式二：手动启动
 ```bash
 cd backend
 mvn clean install
@@ -113,6 +126,12 @@ mvn spring-boot:run
 后端将在 http://localhost:8080 启动
 
 ### 4. 启动前端
+方式一：使用启动脚本
+```bash
+start-frontend.bat
+```
+
+方式二：手动启动
 ```bash
 cd frontend
 npm install
@@ -125,8 +144,16 @@ npm start
 打开浏览器访问：http://localhost:4200
 
 ## 默认账号
-- 用户名：admin
-- 密码：admin123
+| 用户名 | 密码 | 昵称 |
+|--------|------|------|
+| admin | admin123 | 管理员 |
+| 王小美 | admin123 | 小美 |
+| 李明 | admin123 | 明哥 |
+| 张三 | admin123 | 阿三 |
+| 李华 | admin123 | 华仔 |
+| 王芳 | admin123 | 芳芳 |
+| 赵六 | admin123 | 六哥 |
+| 小红 | admin123 | 红红 |
 
 ## API接口
 
@@ -171,17 +198,27 @@ npm start
 
 ### 消息接口
 - GET /api/messages/conversations - 获取会话列表
-- GET /api/messages/history - 获取聊天记录
+- GET /api/messages/conversation/{userId1}/{userId2} - 获取聊天记录
 - POST /api/messages/send - 发送消息
+- POST /api/messages/share-song - 分享歌曲
 - GET /api/messages/unread-count - 获取未读消息数
-- PUT /api/messages/read - 标记已读
+- PUT /api/messages/read/{messageId} - 标记已读
+- PUT /api/messages/conversation/read/{userId1}/{userId2} - 标记会话已读
 - GET /api/messages/can-send - 检查发送权限
+- GET /api/messages/mutual-friends - 获取互关好友列表
 
 ### AI接口
 - POST /api/ai/chat - AI对话（支持歌曲推荐和播放）
 
 ### 排行榜接口
 - GET /api/users/ranking - 获取歌神排行榜
+
+### 用户管理接口
+- GET /api/users - 获取所有用户
+- GET /api/users/{id} - 获取用户详情
+- PUT /api/users/{id} - 更新用户信息
+- DELETE /api/users/{id} - 删除用户
+- PUT /api/users/{id}/listening-time - 更新听歌时长
 
 ## 技术栈
 
@@ -226,7 +263,8 @@ npm start
 ## 音乐数据说明
 项目预置以下音乐数据：
 - **10首歌曲**：晴天、七里香、稻香、江南、十年、一千年以后、K歌之王、夜曲、水星记、身骑白马
-- **歌手**：周杰伦、林俊杰、陈奕迅、郭顶、徐佳莹
+- **5位歌手**：周杰伦、林俊杰、陈奕迅、郭顶、徐佳莹
+- **8个用户**：管理员及测试用户
 - 所有歌曲均包含可播放的音频和歌词
 
 ## 注意事项
@@ -235,14 +273,6 @@ npm start
 3. 歌词文件位于 `musicDatasoure/ci/` 目录
 4. 建议使用Chrome或Edge浏览器获得最佳体验
 5. AI功能需要配置阿里云百炼API Key
-
-## 未来计划
-- [ ] 歌单创建与管理
-- [ ] 歌词编辑功能
-- [ ] 音乐可视化效果
-- [ ] 个性化推荐算法优化
-- [ ] 社交分享功能
-- [ ] 移动端适配
 
 ## 许可证
 MIT License
