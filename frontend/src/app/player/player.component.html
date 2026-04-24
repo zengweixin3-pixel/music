@@ -1,4 +1,4 @@
-<div class="player-container">
+<div class="player-container" [class.visible]="currentSong">
   <div class="player-info">
     <div class="song-cover">
       <img *ngIf="currentSong?.album?.cover && !currentSong?.album?.cover?.includes('music.126.net')" [src]="currentSong!.album!.cover" alt="专辑封面" (error)="onImageError($event)">

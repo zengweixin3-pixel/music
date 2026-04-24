@@ -24,6 +24,11 @@ public class JwtUtil {
         Map<String, Object> claims = new HashMap<>();
         return createToken(claims, username);
     }
+    public String generateToken(String username, Long userId) {
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("userId", userId);
+        return createToken(claims, username);
+    }
     private String createToken(Map<String, Object> claims, String subject) {
         return Jwts.builder()
                 .setClaims(claims)
@@ -35,6 +40,14 @@ public class JwtUtil {
     }
     public String extractUsername(String token) {
         return extractClaims(token).getSubject();
+    }
+    public Long extractUserId(String token) {
+        Claims claims = extractClaims(token);
+        Object userId = claims.get("userId");
+        if (userId != null) {
+            return Long.valueOf(userId.toString());
+        }
+        return null;
     }
     public Claims extractClaims(String token) {
         return Jwts.parserBuilder()

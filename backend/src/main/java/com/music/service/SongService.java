@@ -36,4 +36,7 @@ public class SongService {
         song.setPlayCount(song.getPlayCount() + 1);
         songRepository.save(song);
     }
+    public List<Song> searchSongs(String keyword) {
+        return songRepository.searchByKeyword(keyword);
+    }
 }

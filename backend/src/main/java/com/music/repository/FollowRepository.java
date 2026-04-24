@@ -22,4 +22,6 @@ public interface FollowRepository extends JpaRepository<Follow, Long> {
     boolean existsByFollowerIdAndFollowingId(Long followerId, Long followingId);
     @Query(value = "SELECT f1.following_id FROM follows f1 INNER JOIN follows f2 ON f1.following_id = f2.follower_id WHERE f1.follower_id = :userId", nativeQuery = true)
     List<Long> findMutualFollowIds(@Param("userId") Long userId);
+    @Query(value = "SELECT following_id FROM follows WHERE follower_id = :userId", nativeQuery = true)
+    List<Long> findFollowingIdsByFollowerId(@Param("userId") Long userId);
 }

@@ -31,6 +31,7 @@ public class SecurityConfig {
                         .requestMatchers("/avatars/**").permitAll()
                         .requestMatchers("/music/**").permitAll()
                         .requestMatchers("/artist/**").permitAll()
+                        .requestMatchers("/images/**").permitAll()
                         .anyRequest().authenticated()
                 );
         return http.build();

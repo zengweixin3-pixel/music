@@ -34,6 +34,10 @@ public class SongController {
     public ApiResponse<List<Song>> getTopSongs() {
         return ApiResponse.success(songService.getTopSongs());
     }
+    @GetMapping("/search")
+    public ApiResponse<List<Song>> searchSongs(@RequestParam String keyword) {
+        return ApiResponse.success(songService.searchSongs(keyword));
+    }
     @PostMapping("/{id}/play")
     public ApiResponse<Void> incrementPlayCount(@PathVariable Long id) {
         songService.incrementPlayCount(id);
